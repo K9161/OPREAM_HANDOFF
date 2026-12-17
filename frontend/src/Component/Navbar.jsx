@@ -32,6 +32,8 @@ export default function Navbar({ userData, logOut }) {
           )}
         </div>
       </div>
+      
     </nav>
+
   );
 }
