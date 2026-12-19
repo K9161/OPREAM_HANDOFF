@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --opream-primary: #1d4ed8;
+  --opream-primary-dark: #1e3a8a;
+  --opream-teal: #0f766e;
+  --opream-surface: #ffffff;
+  --opream-background: #faf9ff;
+  --opream-border: #e2e8f0;
+  --opream-text: #1e293b;
+  --opream-muted: #64748b;
+  --opream-danger: #b91c1c;
+  --opream-success: #047857;
+  --opream-radius-sm: 0.5rem;
+  --opream-radius-md: 0.75rem;
+  --opream-radius-lg: 1rem;
+  --opream-space-1: 0.25rem;
+  --opream-space-2: 0.5rem;
+  --opream-space-3: 0.75rem;
+  --opream-space-4: 1rem;
+  --opream-space-6: 1.5rem;
+  --opream-space-8: 2rem;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  color: #1e293b;
+  background: #faf9ff;
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; min-height: 100vh; font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; line-height: 1.55; }
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+input::placeholder, textarea::placeholder { opacity: 1; color: #64748b; }
+
+/* Keep the existing IBM Plex Sans identity while making dense dashboard text easier to read. */
+[class~="text-[10px]"] { font-size: 0.72rem !important; line-height: 1.45 !important; }
+[class~="text-[11px]"] { font-size: 0.78rem !important; line-height: 1.55 !important; }
+[class~="text-xs"] { font-size: 0.84rem !important; line-height: 1.5 !important; }
+[class~="text-sm"] { font-size: 0.94rem !important; line-height: 1.55 !important; }
+[class~="text-lg"] { line-height: 1.35 !important; }
+
+:focus-visible { outline: 3px solid rgb(59 130 246 / 35%); outline-offset: 2px; }
+
+.theme-dark body { background: #0f172a; color: #e2e8f0; }
+.theme-dark .bg-white { background-color: #111c31 !important; }
+.theme-dark .bg-slate-50,
+.theme-dark .bg-slate-100 { background-color: #18263c !important; }
+.theme-dark .bg-\[\#faf9ff\] { background-color: #0f172a !important; }
+.theme-dark .text-slate-900,
+.theme-dark .text-slate-800,
+.theme-dark .text-slate-700 { color: #e2e8f0 !important; }
+.theme-dark .text-slate-600,
+.theme-dark .text-slate-500,
+.theme-dark .text-slate-400 { color: #a7b5ca !important; }
+.theme-dark .border-slate-100,
+.theme-dark .border-slate-200,
+.theme-dark .border-slate-300 { border-color: #334155 !important; }
+.theme-dark input,
+.theme-dark select,
+.theme-dark textarea { color: #e2e8f0; }
+.theme-dark input::placeholder,
+.theme-dark textarea::placeholder { color: #94a3b8; }
+.theme-dark .text-gray-700,
+.theme-dark .text-gray-600,
+.theme-dark .text-gray-500 { color: #cbd5e1 !important; }
+.theme-dark .text-gray-400 { color: #94a3b8 !important; }
+.theme-dark .text-blue-700,
+.theme-dark .text-blue-800 { color: #93c5fd !important; }
