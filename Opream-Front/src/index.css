@@ -1,0 +1,441 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --opream-primary: #1d4ed8;
+  --opream-primary-dark: #1e3a8a;
+  --opream-teal: #0f766e;
+  --opream-surface: #ffffff;
+  --opream-background: #faf9ff;
+  --opream-border: #e2e8f0;
+  --opream-text: #1e293b;
+  --opream-muted: #64748b;
+  --opream-danger: #b91c1c;
+  --opream-success: #047857;
+  --opream-radius-sm: 0.5rem;
+  --opream-radius-md: 0.75rem;
+  --opream-radius-lg: 1rem;
+  --opream-space-1: 0.25rem;
+  --opream-space-2: 0.5rem;
+  --opream-space-3: 0.75rem;
+  --opream-space-4: 1rem;
+  --opream-space-6: 1.5rem;
+  --opream-space-8: 2rem;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  color: #1e293b;
+  background: #faf9ff;
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; min-height: 100vh; font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; line-height: 1.55; }
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+input::placeholder, textarea::placeholder { opacity: 1; color: #64748b; }
+
+/* Keep the existing IBM Plex Sans identity while making dense dashboard text easier to read. */
+[class~="text-[10px]"] { font-size: 0.72rem !important; line-height: 1.45 !important; }
+[class~="text-[11px]"] { font-size: 0.78rem !important; line-height: 1.55 !important; }
+[class~="text-xs"] { font-size: 0.84rem !important; line-height: 1.5 !important; }
+[class~="text-sm"] { font-size: 0.94rem !important; line-height: 1.55 !important; }
+[class~="text-lg"] { line-height: 1.35 !important; }
+
+:focus-visible { outline: 3px solid rgb(59 130 246 / 35%); outline-offset: 2px; }
+
+.theme-dark body { background: #0f172a; color: #e2e8f0; }
+.theme-dark .bg-white { background-color: #111c31 !important; }
+.theme-dark .bg-slate-50,
+.theme-dark .bg-slate-100 { background-color: #18263c !important; }
+.theme-dark .bg-\[\#faf9ff\] { background-color: #0f172a !important; }
+.theme-dark .text-slate-900,
+.theme-dark .text-slate-800,
+.theme-dark .text-slate-700 { color: #e2e8f0 !important; }
+.theme-dark .text-slate-600,
+.theme-dark .text-slate-500,
+.theme-dark .text-slate-400 { color: #a7b5ca !important; }
+.theme-dark .border-slate-100,
+.theme-dark .border-slate-200,
+.theme-dark .border-slate-300 { border-color: #334155 !important; }
+.theme-dark input,
+.theme-dark select,
+.theme-dark textarea { color: #e2e8f0; }
+.theme-dark input::placeholder,
+.theme-dark textarea::placeholder { color: #94a3b8; }
+.theme-dark .text-gray-700,
+.theme-dark .text-gray-600,
+.theme-dark .text-gray-500 { color: #cbd5e1 !important; }
+.theme-dark .text-gray-400 { color: #94a3b8 !important; }
+.theme-dark .text-blue-700,
+.theme-dark .text-blue-800 { color: #93c5fd !important; }
+
+/* =====================================================================
+   MOBILE DESIGN LAYER
+   Everything below only applies under the stated breakpoints, so the
+   laptop / desktop layout (>= 1024px) is left exactly as it was.
+   ===================================================================== */
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+img, video, canvas { max-width: 100%; height: auto; }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.safe-top { padding-top: env(safe-area-inset-top, 0px); }
+
+/* Long words (emails, ids, urls) must never push the page sideways. */
+@media (max-width: 1023px) {
+  main, section, article, td, th, p, h1, h2, h3, h4, label { overflow-wrap: anywhere; }
+  main { -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; }
+}
+
+/* ---------- Phones and small tablets ---------- */
+@media (max-width: 767px) {
+  body { font-size: 15px; }
+
+  /* 16px inputs stop iOS Safari from zooming the page on focus; 44px = comfortable tap target. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+    min-height: 44px;
+  }
+  textarea { min-height: 96px; }
+  input[type="checkbox"], input[type="radio"] { width: 1.15rem; height: 1.15rem; }
+
+  /* Micro text is unreadable on a phone: lift the smallest sizes. */
+  [class~="text-[8px]"], [class~="text-[9px]"] { font-size: 0.72rem !important; line-height: 1.4 !important; }
+  [class~="text-[10px]"] { font-size: 0.76rem !important; }
+  [class~="text-[11px]"] { font-size: 0.82rem !important; }
+  [class~="text-xs"] { font-size: 0.86rem !important; }
+  [class~="text-sm"] { font-size: 0.96rem !important; }
+
+  /* Buttons that carry text get a proper touch height. */
+  button:not([class*="rounded-full"]):not([aria-label]):not([class~="p-1"]):not([class~="p-1.5"]),
+  a[class*="rounded-lg"][class*="px-"],
+  a[class*="rounded-xl"][class*="px-"] {
+    min-height: 40px;
+  }
+
+  /* ---------- Tables become record cards (see services/responsiveTables.js) ----------
+     Anatomy of one card:
+       first cell   -> card header (identity: avatar + name + id), no label
+       middle cells -> "label ...... value" rows
+       action cell  -> footer strip with equal-width touch buttons
+       checkbox     -> pinned to the top corner of the card */
+  table.rt, table.rt tbody { display: block; width: 100%; min-width: 0 !important; }
+  table.rt { border: 0 !important; background: transparent !important; }
+  table.rt thead { display: none; }
+  table.rt tbody { display: grid; gap: 0.85rem; padding: 0.125rem; }
+  table.rt tbody > tr {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 1.1rem;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  }
+  table.rt tbody > tr > td,
+  table.rt tbody > tr > th {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 0.62rem 0.95rem !important;
+    border: 0 !important;
+    border-bottom: 1px dashed #e2e8f0 !important;
+    text-align: end;
+    white-space: normal !important;
+  }
+  table.rt tbody > tr > td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 38%;
+    max-width: 40%;
+    text-align: start;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #64748b;
+  }
+  table.rt tbody > tr > td > * { min-width: 0; max-width: 100%; }
+
+  /* Card header: identity of the record. */
+  table.rt tbody > tr > td.rt-head {
+    justify-content: flex-start;
+    gap: 0.75rem;
+    text-align: start;
+    padding: 0.85rem 0.95rem !important;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0 !important;
+    font-weight: 600;
+    color: #0f172a;
+  }
+  table.rt tbody > tr > td.rt-head > * { text-align: start; }
+  /* Leave room for the pinned checkbox. */
+  table.rt tbody > tr.rt-has-check > td.rt-head { padding-inline-end: 3rem !important; }
+  table.rt tbody > tr > td.rt-check {
+    position: absolute;
+    inset-block-start: 0.7rem;
+    inset-inline-end: 0.8rem;
+    z-index: 1;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent;
+    width: auto !important;
+  }
+  table.rt tbody > tr > td.rt-check input { width: 1.3rem; height: 1.3rem; min-height: 0; }
+
+  /* Footer strip: the row's actions, as equal-width touch buttons. */
+  table.rt tbody > tr > td.rt-actions {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.7rem 0.95rem !important;
+    border-bottom: 0 !important;
+    background: #f8fafc;
+    text-align: center;
+  }
+  table.rt tbody > tr > td.rt-actions > *,
+  table.rt tbody > tr > td.rt-actions button,
+  table.rt tbody > tr > td.rt-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 42px;
+    width: 100%;
+    padding-inline: 0.5rem;
+    border-radius: 0.7rem;
+    text-align: center;
+    white-space: normal;
+  }
+  /* The usual shape: <td><div class="flex ...">buttons</div></td>. The wrapper becomes the grid. */
+  table.rt tbody > tr > td.rt-actions:has(> .rt-actions-inner) { display: block; }
+  table.rt .rt-actions-inner {
+    display: grid !important;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0.5rem !important;
+    width: 100%;
+  }
+  table.rt .rt-actions-inner > * {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 42px;
+    width: 100%;
+    padding-inline: 0.5rem;
+    border-radius: 0.7rem;
+    text-align: center;
+    font-size: 0.82rem !important;
+  }
+  /* More than three actions: two per row instead of crushing them. */
+  table.rt tbody > tr > td.rt-actions.rt-many,
+  table.rt tbody > tr > td.rt-actions.rt-many > .rt-actions-inner { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* A lone text link in the action column ("Review") gets a real button look. */
+  table.rt tbody > tr > td.rt-actions a:only-child:not([class*="bg-"]):not([class*="border"]) {
+    border: 1px solid #bfdbfe; background: #eff6ff; color: #1d4ed8; font-weight: 600;
+  }
+
+  table.rt tbody > tr > td:last-child:not(.rt-actions) { border-bottom: 0 !important; }
+  table.rt tbody > tr > td.rt-span { display: block; text-align: center; border-bottom: 0 !important; }
+  table.rt tbody > tr > td:not([data-label]):not(.rt-head):not(.rt-actions):not(.rt-check):not(.rt-span) {
+    justify-content: flex-start; flex-wrap: wrap; text-align: start;
+  }
+
+  .theme-dark table.rt tbody > tr { background: #111c31; border-color: #334155; box-shadow: none; }
+  .theme-dark table.rt tbody > tr > td { border-bottom-color: #334155 !important; }
+  .theme-dark table.rt tbody > tr > td[data-label]::before { color: #94a3b8; }
+  .theme-dark table.rt tbody > tr > td.rt-head,
+  .theme-dark table.rt tbody > tr > td.rt-actions { background: #18263c; }
+  .theme-dark table.rt tbody > tr > td.rt-head { color: #e2e8f0; }
+
+  /* Wide scrollers that now hold card lists no longer need their frame or scroll. */
+  .rt-scroll { overflow-x: visible !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+}
+
+/* Horizontal chip rows (filters, day pickers) scroll without a visible bar. */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ---------- Dialogs: bottom sheet on phones ---------- */
+@media (max-width: 639px) {
+  .fixed.inset-0[role="dialog"] {
+    align-items: flex-end !important;
+    padding: 0 !important;
+  }
+  .fixed.inset-0[role="dialog"] > div {
+    width: 100% !important;
+    max-width: none !important;
+    max-height: 92dvh !important;
+    overflow-y: auto;
+    border-radius: 1.25rem 1.25rem 0 0 !important;
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    animation: sheet-up 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .fixed.inset-0[role="dialog"] > div::before {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 0.25rem;
+    margin: 0 auto 0.75rem;
+    border-radius: 999px;
+    background: #cbd5e1;
+  }
+  .fixed.inset-0[role="dialog"] > div button[type="button"]:not([aria-label]),
+  .fixed.inset-0[role="dialog"] > div button[type="submit"] { min-height: 44px; }
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(32px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ---------- Mobile app shell (drawer + bottom tabs) ---------- */
+.shell-drawer-backdrop { animation: shell-fade 0.2s ease both; }
+@keyframes shell-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .shell-drawer-backdrop, .fixed.inset-0[role="dialog"] > div { animation: none !important; }
+}
+
+
+/* ---------- Shared mobile patterns: KPI grids, filter bars, tab strips ----------
+   Un-layered rules beat Tailwind utilities, so everything here is scoped to a max-width query
+   and the laptop / desktop layout is untouched. */
+
+/* KPI / stat cards: two per row on phones (an odd last card spans the full row). */
+@media (max-width: 639px) {
+  .m-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.625rem; }
+  .m-kpis > * { min-width: 0; padding: 0.85rem; }
+  .m-kpis > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* Filter bars (a search box next to selects): search on its own row, selects share the next rows,
+   and every control gets the same 44px height. */
+@media (max-width: 767px) {
+  div:has(> select):has(> label > input:not([type="checkbox"]):not([type="radio"])) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+  div:has(> select):has(> label > input:not([type="checkbox"]):not([type="radio"])) > label {
+    flex: 1 1 100%;
+    min-width: 0 !important;
+    min-height: 44px;
+    padding-block: 0 !important;
+    align-items: center;
+  }
+  div:has(> select):has(> label > input:not([type="checkbox"]):not([type="radio"])) > select {
+    flex: 1 1 calc(50% - 0.25rem);
+    min-width: 0;
+    width: auto;
+  }
+  div:has(> select):has(> label > input:not([type="checkbox"]):not([type="radio"])) > button,
+  div:has(> select):has(> label > input:not([type="checkbox"]):not([type="radio"])) > div { flex: 1 1 auto; min-height: 44px; }
+
+  /* Tab strips become one swipeable row instead of wrapping onto several lines. */
+  .m-tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .m-tabs::-webkit-scrollbar { display: none; }
+  .m-tabs > * { flex: 0 0 auto; white-space: nowrap; }
+}
+
+
+/* =====================================================================
+   DARK THEME COMPLETION
+   The base dark rules above only remap white / slate / blue text. Everything else (translucent
+   white bars such as the top header and the phone bottom bar, pastel status chips, tinted
+   borders, hover states) kept its light colours, which made light text sit on light surfaces.
+   Pastel surfaces become translucent tints of the same hue, and the matching text gets a light shade.
+   ===================================================================== */
+
+/* Translucent white surfaces (top header, bottom bar, sticky bars). */
+.theme-dark [class~="bg-white/95"],
+.theme-dark [class~="bg-white/90"],
+.theme-dark [class~="bg-white/70"] { background-color: rgb(17 28 49 / 0.95) !important; }
+.theme-dark [class~="bg-slate-50/50"], .theme-dark [class~="bg-slate-50/60"], .theme-dark [class~="bg-slate-50/70"],
+.theme-dark [class~="bg-slate-50/80"], .theme-dark [class~="bg-slate-100/70"] { background-color: #18263c !important; }
+.theme-dark .bg-slate-200, .theme-dark .bg-slate-300 { background-color: #2b3b55 !important; }
+
+/* Pastel surfaces -> translucent tints. */
+.theme-dark .bg-blue-50, .theme-dark .bg-blue-100, .theme-dark [class~="bg-blue-50/50"], .theme-dark [class~="bg-blue-50/60"],
+.theme-dark [class~="bg-blue-100/50"], .theme-dark [class~="bg-blue-200/30"] { background-color: rgb(59 130 246 / 0.17) !important; }
+.theme-dark .bg-sky-100, .theme-dark [class~="bg-sky-100/60"] { background-color: rgb(14 165 233 / 0.17) !important; }
+.theme-dark .bg-teal-50, .theme-dark .bg-teal-100, .theme-dark [class~="bg-teal-50/50"], .theme-dark [class~="bg-teal-50/60"] { background-color: rgb(20 184 166 / 0.17) !important; }
+.theme-dark .bg-emerald-50 { background-color: rgb(16 185 129 / 0.17) !important; }
+.theme-dark .bg-rose-50, .theme-dark .bg-rose-100, .theme-dark [class~="bg-rose-50/40"], .theme-dark [class~="bg-rose-50/50"], .theme-dark [class~="bg-rose-50/60"] { background-color: rgb(244 63 94 / 0.17) !important; }
+.theme-dark .bg-red-50, .theme-dark .bg-red-100 { background-color: rgb(239 68 68 / 0.17) !important; }
+.theme-dark .bg-amber-50, .theme-dark .bg-amber-100 { background-color: rgb(245 158 11 / 0.17) !important; }
+.theme-dark .bg-orange-50 { background-color: rgb(249 115 22 / 0.17) !important; }
+.theme-dark .bg-indigo-50, .theme-dark .bg-indigo-100, .theme-dark [class~="bg-indigo-100/70"] { background-color: rgb(99 102 241 / 0.2) !important; }
+
+/* Text that sat on those pastels. */
+.theme-dark .text-blue-600, .theme-dark .text-blue-900, .theme-dark .text-sky-400 { color: #93c5fd !important; }
+.theme-dark .text-teal-600, .theme-dark .text-teal-700, .theme-dark .text-teal-800 { color: #5eead4 !important; }
+.theme-dark .text-emerald-600, .theme-dark .text-emerald-700, .theme-dark .text-emerald-800 { color: #6ee7b7 !important; }
+.theme-dark .text-rose-600, .theme-dark .text-rose-700, .theme-dark .text-rose-800,
+.theme-dark .text-red-600, .theme-dark .text-red-700 { color: #fda4af !important; }
+.theme-dark .text-amber-700, .theme-dark .text-amber-800, .theme-dark .text-amber-900, .theme-dark .text-amber-950 { color: #fcd34d !important; }
+.theme-dark .text-orange-700 { color: #fdba74 !important; }
+.theme-dark .text-indigo-700, .theme-dark .text-indigo-800 { color: #a5b4fc !important; }
+/* Solid coloured buttons keep white text even when they also match a rule above. */
+.theme-dark .text-white { color: #ffffff !important; }
+
+/* Tinted borders, rings and dividers. */
+.theme-dark .border-slate-50, .theme-dark .border-slate-400, .theme-dark .divide-slate-100 > :not(:last-child) { border-color: #334155 !important; }
+.theme-dark .ring-slate-200 { --tw-ring-color: #334155 !important; }
+.theme-dark .border-blue-100, .theme-dark .border-blue-200, .theme-dark .border-blue-300, .theme-dark [class~="border-blue-100/80"] { border-color: rgb(59 130 246 / 0.4) !important; }
+.theme-dark .border-teal-100, .theme-dark .border-teal-200, .theme-dark .border-teal-300, .theme-dark [class~="border-teal-100/80"] { border-color: rgb(20 184 166 / 0.4) !important; }
+.theme-dark .border-emerald-200 { border-color: rgb(16 185 129 / 0.4) !important; }
+.theme-dark .border-rose-100, .theme-dark .border-rose-200, .theme-dark .border-red-200, .theme-dark .border-red-300 { border-color: rgb(244 63 94 / 0.4) !important; }
+.theme-dark .border-amber-200, .theme-dark .border-amber-400 { border-color: rgb(245 158 11 / 0.45) !important; }
+.theme-dark .border-indigo-200, .theme-dark .border-violet-100, .theme-dark .border-violet-200 { border-color: rgb(129 140 248 / 0.4) !important; }
+
+/* Hover states that went back to a light fill. */
+.theme-dark [class*="hover:bg-slate-50"]:hover, .theme-dark [class*="hover:bg-slate-100"]:hover { background-color: #1e2d45 !important; }
+.theme-dark [class*="hover:bg-red-50"]:hover, .theme-dark [class*="hover:bg-rose-100"]:hover, .theme-dark [class*="hover:bg-rose-50"]:hover { background-color: rgb(244 63 94 / 0.22) !important; }
+.theme-dark [class*="hover:bg-blue-50"]:hover { background-color: rgb(59 130 246 / 0.22) !important; }
+.theme-dark [class*="hover:text-slate-800"]:hover, .theme-dark [class*="hover:text-slate-900"]:hover { color: #f1f5f9 !important; }
+
+/* Form controls and focus. */
+.theme-dark input:not([type="checkbox"]):not([type="radio"]), .theme-dark select, .theme-dark textarea { background-color: #0f1b30; border-color: #334155; }
+.theme-dark option { background-color: #111c31; color: #e2e8f0; }
+.theme-dark :focus-visible { outline-color: rgb(147 197 253 / 0.55); }
+
+/* Phone pieces that hard-code light colours. */
+.theme-dark .fixed.inset-0[role="dialog"] > div::before { background: #475569; }
+
+
+/* =====================================================================
+   SLIM SCROLLBARS (whole site)
+   Thin, rounded, low-contrast scrollbars instead of the browser's chunky default.
+   The standard properties cover current Chrome / Edge / Firefox / Safari; the ::-webkit rules are a
+   fallback for older WebKit/Blink. Hidden scrollers (.no-scrollbar, .m-tabs) keep their own rules.
+   ===================================================================== */
+* { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+.theme-dark * { scrollbar-color: #475569 transparent; }
+.no-scrollbar, .m-tabs { scrollbar-width: none; }
+
+@supports not (scrollbar-color: auto) {
+  *::-webkit-scrollbar { width: 8px; height: 8px; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  *::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
+  *::-webkit-scrollbar-thumb:hover { background: #94a3b8; background-clip: content-box; }
+  *::-webkit-scrollbar-corner { background: transparent; }
+  .theme-dark *::-webkit-scrollbar-thumb { background: #475569; background-clip: content-box; }
+  .theme-dark *::-webkit-scrollbar-thumb:hover { background: #64748b; background-clip: content-box; }
+  .no-scrollbar::-webkit-scrollbar, .m-tabs::-webkit-scrollbar { display: none; }
+}
