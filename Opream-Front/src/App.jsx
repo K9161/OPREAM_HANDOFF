@@ -58,7 +58,6 @@ import { apiRequest } from "./services/apiClient";
 import RolePermissions from "./pages/RolePermissions";
 import CollegeMentors from "./pages/CollegeMentors";
 import { landingPathForUser, permissionForPath } from "./services/routePermissions";
-import Passkeys from "./pages/Passkeys";
 import AdminInvitations from "./pages/AdminInvitations";
 
 export default function App() {
@@ -218,14 +217,6 @@ export default function App() {
           element: (
             <ProtectedRoute userData={userData} loading={authLoading} requiredPermission={permissionForPath("/profile")}>
               <Profile userData={userData} />
-            </ProtectedRoute>
-          ),
-        },
-        {
-          path: "security/passkeys",
-          element: (
-            <ProtectedRoute userData={userData} loading={authLoading} requiredPermission="shared.profile.view">
-              <Passkeys />
             </ProtectedRoute>
           ),
         },

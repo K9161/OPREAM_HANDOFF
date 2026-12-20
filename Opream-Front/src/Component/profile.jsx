@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Building2, CalendarDays, Check, FileUp, KeyRound, Phone, Mail, Save, ShieldCheck } from "lucide-react";
-import { Link } from "react-router-dom";
 import { useI18n } from "../useI18n";
 import ConfirmModal from "./ConfirmModal";
 import { loadState, saveState } from "../data/localStore";
@@ -146,12 +145,6 @@ export default function Profile({ userData }) {
             <span className="text-xs font-semibold text-slate-600">/ {Number(student.maxGpa).toFixed(1)}</span>
           </p>
         </div>
-      </section>
-
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h2 className="text-sm font-bold text-slate-800">{language === "ar" ? "أمان الحساب" : "Account security"}</h2>
-        <p className="mt-1 text-sm text-slate-600">{language === "ar" ? "إدارة مفاتيح المرور لتسجيل دخول آمن دون كلمة مرور." : "Manage passkeys for secure passwordless sign-in."}</p>
-        <Link to="/security/passkeys" className="mt-3 inline-flex rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white">{language === "ar" ? "إدارة مفاتيح المرور" : "Manage passkeys"}</Link>
       </section>
 
       {/* Internship progress */}

@@ -11,7 +11,6 @@
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
-    "@simplewebauthn/browser": "^14.0.0",
     "joi": "^18.2.9",
     "jwt-decode": "^4.0.0",
     "lucide-react": "^1.58.0",

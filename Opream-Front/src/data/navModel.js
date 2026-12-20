@@ -26,7 +26,7 @@ const ROLE_GROUPS = {
   student: ["student"],
   mentor: ["mentor"],
   company: ["company"],
-  college_admin: ["student", "mentor", "company", "college"],
+  college_admin: ["college"], // each role sees only its own section
 };
 
 // Which destinations get a slot in the phone bottom bar (the rest live in the drawer under "More").

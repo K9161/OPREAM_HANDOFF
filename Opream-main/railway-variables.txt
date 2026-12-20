@@ -1,0 +1,42 @@
+
+
+NODE_ENV=production
+TRUST_PROXY=true
+MONGO_AUTO_INDEX=true
+COOKIE_SAMESITE=Lax
+
+MONGO_URI=mongodb+srv://YOUR_USER:YOUR_PASSWORD@YOUR_CLUSTER.mongodb.net/opream?retryWrites=true&w=majority
+
+CORS_ORIGINS=https://opream.vercel.app
+APP_URL=https://opream.vercel.app
+PUBLIC_BASE_URL=https://YOUR-BACKEND.up.railway.app
+
+JWT_SECRET=bc063daa95ac8bd5891e932f9fbe2aae12f1f1042169f1fcc6ab34e765debb09
+JWT_REFRESH_SECRET=ba18ed57b3e1f9debe7a46a98d196bc78d24d1338e5385cc54a0fc4c9fb22b02
+QR_SECRET=6d001921cea10bfbb9b58dfc5aa9a6f1ef811fb12fee14e7567efc7041fcb9d7
+DOWNLOAD_SECRET=e9db94f3c846d003e0f2f3299a3480eaae09d965ffac5a5e446543b956bb140b
+
+ADMIN_ACCOUNT=admin@yourdomain.com
+ADMIN_PASSWORD=Admin@123456789
+# ADMIN_RESET_PASSWORD=true
+ADMIN_FIRST_NAME=College
+ADMIN_LAST_NAME=Admin
+
+COMPANY_ACCOUNT=company@yourdomain.com
+COMPANY_PASSWORD=Company@123456
+COMPANY_NAME=Opream Demo Company
+COMPANY_TAX_ID=TAX-DEFAULT-001
+MENTOR_ACCOUNT=mentor@yourdomain.com
+MENTOR_PASSWORD=Mentor@123456
+STUDENT_ACCOUNT=student@yourdomain.com
+STUDENT_PASSWORD=Student@123456
+STUDENT_UNIVERSITY_ID=230000001
+STUDENT_NATIONAL_ID=30001010000001
+STUDENT_MOBILE=01000000001
+
+SMTP_URL=smtps://YOUR_EMAIL%40gmail.com:YOUR_APP_PASSWORD@smtp.gmail.com:465
+MAIL_FROM=Opream <YOUR_EMAIL@gmail.com>
+
+# الملفات المرفوعة: اعمل Volume في Railway بمسار /data وسيب السطر ده
+STORAGE_DIR=/data/storage
+SCAN_MODE=none

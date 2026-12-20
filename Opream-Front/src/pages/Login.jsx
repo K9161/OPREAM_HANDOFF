@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import Joi from "joi";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { startAuthentication } from "@simplewebauthn/browser";
 import { API_BASE_URL, apiRequest, loginRequest } from "../services/apiClient";
 import {
   Eye,
@@ -418,30 +417,6 @@ export default function Login({ saveUserData }) {
     postDataToApi();
   }
 
-  async function signInWithPasskey() {
-    setError([]);
-    setLoading(true);
-    try {
-      const optionResponse = await apiRequest("/api/auth/passkeys/login/options", {
-        method: "POST",
-        body: JSON.stringify({ email: user.email.trim().toLowerCase() }),
-      });
-      const assertion = await startAuthentication({ optionsJSON: optionResponse.data });
-      await apiRequest("/api/auth/passkeys/login/verify", {
-        method: "POST",
-        headers: { "X-Client-Type": "browser" },
-        body: JSON.stringify({ email: user.email.trim().toLowerCase(), response: assertion, rememberMe }),
-      });
-      const loggedInUser = await saveUserData();
-      if (!loggedInUser) throw new Error(isArabic ? "تعذر تحميل بيانات الحساب." : "Could not load account data.");
-      navigate(getSafeReturnUrl() || getDashboardPath(loggedInUser), { replace: true });
-    } catch (requestError) {
-      setError([{ message: requestError.message || (isArabic ? "تعذر تسجيل الدخول بمفتاح المرور." : "Passkey sign-in failed.") }]);
-    } finally {
-      setLoading(false);
-    }
-  }
-
   function signInWithProvider(provider) {
     const returnUrl = getSafeReturnUrl();
     const query = returnUrl ? `?returnUrl=${encodeURIComponent(returnUrl)}` : "";
@@ -729,9 +704,6 @@ export default function Login({ saveUserData }) {
           </form>
 
           <div className="mt-5 space-y-3">
-            <button type="button" disabled={loading || !user.email.trim()} onClick={signInWithPasskey} className="w-full rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 font-semibold text-blue-800 transition hover:bg-blue-100 disabled:cursor-not-allowed disabled:opacity-50">
-              {isArabic ? "الدخول باستخدام مفتاح المرور" : "Sign in with a passkey"}
-            </button>
             <div className="grid gap-2 sm:grid-cols-3">
               {["google", "microsoft", "github"].filter((provider) => providerConfiguration[provider]).map((provider) => (
                 <button key={provider} type="button" disabled={loading} onClick={() => signInWithProvider(provider)} className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-3 text-sm font-semibold capitalize transition hover:bg-slate-50 disabled:opacity-50">
